@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="550.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.CameraController">
+    <children>
+        <!-- Arrière-plan bleu ciel -->
+        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#87CEEB" height="550.0" stroke="TRANSPARENT" width="750.0" />
+
+        <!-- Panel principal blanc avec coins arrondis -->
+        <Rectangle arcHeight="30.0" arcWidth="30.0" fill="WHITE" height="450.0" layoutX="50.0" layoutY="50.0" stroke="#B0E0E6" strokeWidth="2.0" width="650.0" />
+
+        <!-- Logo -->
+        <ImageView fitHeight="80.0" fitWidth="200.0" layoutX="56.0" layoutY="55.0" preserveRatio="true">
+            <image>
+                <Image url="@images/Capgemini.jpg" />
+            </image>
+        </ImageView>
+
+        <!-- Titre principal -->
+        <Text fill="#4682B4" layoutX="250.0" layoutY="152.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Détection des visages" wrappingWidth="270.69122314453125">
+            <font>
+                <Font name="System Bold" size="26.0" />
+            </font>
+        </Text>
+
+        <!-- Cadre pour la caméra avec bordure stylisée -->
+        <Rectangle arcHeight="15.0" arcWidth="15.0" fill="TRANSPARENT" height="324.0" layoutX="123.0" layoutY="160.0" stroke="#4682B4" strokeWidth="3.0" width="529.0" />
+
+        <!-- Vue caméra - MODIFIÉ: preserveRatio retiré et viewport configuré -->
+        <ImageView fx:id="cameraView"
+                   fitHeight="284.0"
+                   fitWidth="517.0"
+                   layoutX="130.0"
+                   layoutY="181.0"
+                   style="-fx-background-color: #F0F8FF; -fx-border-radius: 10;"
+                   smooth="true"
+                   cache="true" />
+
+        <!-- Indicateur de statut caméra -->
+        <Text fill="#4682B4" layoutX="130.0" layoutY="180.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-background-color: rgba(255,255,255,0.8); -fx-padding: 5;" text="📹 Caméra active" wrappingWidth="110.3388671875">
+            <font>
+                <Font name="System Bold" size="14.0" />
+            </font>
+        </Text>
+
+        <!-- Boutons avec style moderne -->
+        <HBox layoutX="200.0" layoutY="500.0" spacing="40.0">
+            <children>
+                <Button fx:id="stopButton" mnemonicParsing="false" onAction="#stopCamera" style="-fx-background-color: #DC143C; -fx-text-fill: white; -fx-background-radius: 15; -fx-padding: 12 24 12 24; -fx-font-weight: bold; -fx-font-size: 14;" text="Arrêter Caméra">
+                </Button>
+
+                <Button fx:id="emotionButton" mnemonicParsing="false" onAction="#openEmotionDetection" style="-fx-background-color: #4682B4; -fx-text-fill: white; -fx-background-radius: 15; -fx-padding: 12 24 12 24; -fx-font-weight: bold; -fx-font-size: 14;" text="Détecter Émotion">
+                </Button>
+            </children>
+        </HBox>
+
+        <!-- Instructions utilisateur -->
+        <Text fill="#4682B4" layoutX="200.0" layoutY="473.0" strokeType="OUTSIDE" strokeWidth="0.0" text="💡 Positionnez votre visage face à la caméra pour une meilleure détection" wrappingWidth="412.369140625">
+            <font>
+                <Font name="System Italic" size="13.0" />
+            </font>
+        </Text>
+
+        <!-- Effet d'ombre subtile -->
+        <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#E6F3FF" height="450.0" layoutX="51.0" layoutY="50.0" opacity="0.3" stroke="TRANSPARENT" width="650.0" />
+    </children>
+</AnchorPane>

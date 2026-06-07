@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="635.0" prefWidth="751.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.EmotionDetectionController">
+    <children>
+        <!-- Arrière-plan bleu ciel -->
+        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#87CEEB" height="550.0" stroke="TRANSPARENT" width="750.0" />
+
+        <!-- Panel principal blanc avec coins arrondis -->
+        <Rectangle arcHeight="30.0" arcWidth="30.0" fill="WHITE" height="492.0" layoutX="49.0" layoutY="49.0" stroke="#B0E0E6" strokeWidth="2.0" width="652.0" />
+
+        <!-- Logo -->
+        <ImageView fitHeight="80.0" fitWidth="200.0" layoutX="56.0" layoutY="55.0" preserveRatio="true">
+            <image>
+                <Image url="@images/Capgemini.jpg" />
+            </image>
+        </ImageView>
+
+        <!-- Titre principal -->
+        <Text fill="#4682B4" layoutX="240.0" layoutY="160.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Détection des émotions">
+            <font>
+                <Font name="System Bold" size="26.0" />
+            </font>
+        </Text>
+
+        <!-- Cadre pour la caméra avec bordure stylisée -->
+        <Rectangle arcHeight="15.0" arcWidth="15.0" fill="TRANSPARENT" height="280.0" layoutX="125.0" layoutY="170.0" stroke="#4682B4" strokeWidth="3.0" width="500.0" />
+
+        <!-- Vue caméra -->
+        <ImageView fx:id="cameraView" fitHeight="270.0" fitWidth="490.0" layoutX="130.0" layoutY="170.0" preserveRatio="true" style="-fx-background-color: #F0F8FF;" />
+
+        <!-- Zone de résultats d'émotion -->
+        <Rectangle arcHeight="15.0" arcWidth="15.0" fill="#F0F8FF" height="56.0" layoutX="128.0" layoutY="470.0" stroke="#4682B4" strokeWidth="2.0" width="494.0" />
+
+        <Text fill="#4682B4" layoutX="130.0" layoutY="505.0" strokeType="OUTSIDE" strokeWidth="0.0" text="🎭 Résultat de l'analyse">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Text>
+
+        <Label fx:id="emotionLabel" layoutX="279.0" layoutY="498.0" style="-fx-text-fill: #4682B4; -fx-font-weight: bold; -fx-font-size: 18;" text="Émotion : En attente..." />
+
+        <Label fx:id="errorLabel" layoutX="130.0" layoutY="560.0" style="-fx-text-fill: #DC143C; -fx-font-weight: bold; -fx-font-size: 14;" text="" />
+
+        <!-- Effet d'ombre subtile -->
+        <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#E6F3FF" height="428.0" layoutX="50.0" layoutY="38.0" opacity="0.3" stroke="TRANSPARENT" width="651.0" />
+          <Button fx:id="captureButton" layoutX="38.0" layoutY="583.0" onAction="#captureAndDetectEmotion" style="-fx-background-color: #4682B4; -fx-text-fill: white; -fx-background-radius: 15; -fx-padding: 12 24 12 24; -fx-font-weight: bold; -fx-font-size: 14;" text="📸 Capturer et Analyser">
+                </Button>
+
+          <Button fx:id="backButton" layoutX="565.0" layoutY="580.0" onAction="#backToCamera" prefHeight="49.0" prefWidth="171.0" style="-fx-background-color: #87CEEB; -fx-text-fill: #4682B4; -fx-background-radius: 15; -fx-padding: 12 24 12 24; -fx-font-weight: bold; -fx-font-size: 14; -fx-border-color: #4682B4; -fx-border-width: 2; -fx-border-radius: 15;" text="← Retour">
+                </Button>
+
+          <Button layoutX="302.0" layoutY="580.0" style="-fx-background-color: white; -fx-text-fill: #4682B4; -fx-background-radius: 15; -fx-padding: 12 24 12 24; -fx-font-weight: bold; -fx-font-size: 14; -fx-border-color: #4682B4; -fx-border-width: 2; -fx-border-radius: 15;" text="🔄 Recommencer">
+                </Button>
+    </children>
+</AnchorPane>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="600.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.FaceLoginController">
+    <children>
+        <!-- Arrière-plan bleu ciel -->
+        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#87CEEB" height="575.0" layoutX="10.0" stroke="TRANSPARENT" width="741.0" />
+        <!-- Panel principal blanc avec coins arrondis -->
+        <Rectangle arcHeight="30.0" arcWidth="30.0" fill="WHITE" height="500.0" layoutX="50.0" layoutY="50.0" stroke="#B0E0E6" strokeWidth="2.0" width="650.0" />
+        <!-- Logo -->
+        <ImageView fitHeight="80.0" fitWidth="200.0" layoutX="56.0" layoutY="55.0" preserveRatio="true">
+            <image>
+                <Image url="@images/Capgemini.jpg" />
+            </image>
+        </ImageView>
+        <!-- Titre principal -->
+        <Text fill="#4682B4" layoutX="200.0" layoutY="180.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Login avec reconnaissance faciale">
+            <font>
+                <Font name="System Bold" size="24.0" />
+            </font>
+        </Text>
+
+        <!-- Icône de sécurité -->
+        <Text fill="#4682B4" layoutX="200.0" layoutY="220.0" strokeType="OUTSIDE" strokeWidth="0.0" text="🔐 Authentification sécurisée">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Text>
+
+        <!-- Cadre pour la caméra avec bordure stylisée -->
+        <Rectangle arcHeight="15.0" arcWidth="15.0" fill="TRANSPARENT" height="270.0" layoutX="125.0" layoutY="250.0" stroke="#4682B4" strokeWidth="3.0" width="480.0" />
+        <!-- Vue caméra -->
+        <ImageView fx:id="cameraView" fitHeight="260.0" fitWidth="470.0" layoutX="130.0" layoutY="255.0" preserveRatio="true" style="-fx-background-color: #F0F8FF;" />
+
+        <!-- Zone de statut -->
+        <Text fill="#4682B4" layoutX="200.0" layoutY="540.0" strokeType="OUTSIDE" strokeWidth="0.0" text="👤 Positionnez votre visage dans le cadre">
+            <font>
+                <Font name="System Bold" size="14.0" />
+            </font>
+        </Text>
+        <Label fx:id="errorLabel" layoutX="200.0" layoutY="560.0" style="-fx-text-fill: #DC143C; -fx-font-weight: bold; -fx-font-size: 14;" text="" />
+
+        <!-- Boutons avec style moderne -->
+        <HBox alignment="CENTER" layoutX="125.0" layoutY="580.0" spacing="40.0">
+            <children>
+                <Button fx:id="captureButton" onAction="#captureFace" style="-fx-background-color: #4682B4; -fx-text-fill: white; -fx-background-radius: 15; -fx-padding: 12 24 12 24; -fx-font-weight: bold; -fx-font-size: 14;" text="📷 S'authentifier" />
+                <Button fx:id="cancelButton" onAction="#cancel" style="-fx-background-color: #DC143C; -fx-text-fill: white; -fx-background-radius: 15; -fx-padding: 12 24 12 24; -fx-font-weight: bold; -fx-font-size: 14;" text="❌ Login avec coordonnées" />
+                <Button style="-fx-background-color: #87CEEB; -fx-text-fill: #4682B4; -fx-background-radius: 15; -fx-padding: 12 24 12 24; -fx-font-weight: bold; -fx-font-size: 14; -fx-border-color: #4682B4; -fx-border-width: 2; -fx-border-radius: 15;" text="🔄 Réessayer" />
+            </children>
+        </HBox>
+
+        <!-- Instructions de sécurité -->
+        <Text fill="#4682B4" layoutX="180.0" layoutY="520.0" strokeType="OUTSIDE" strokeWidth="0.0" text="🛡️ Votre visage est analysé localement pour votre sécurité">
+            <font>
+                <Font name="System Italic" size="13.0" />
+            </font>
+        </Text>
+        <!-- Indicateur de statut caméra -->
+        <Text fill="#4682B4" layoutX="130.0" layoutY="235.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-background-color: rgba(255,255,255,0.9); -fx-padding: 5; -fx-background-radius: 10;" text="📹 Caméra de sécurité active">
+            <font>
+                <Font name="System Bold" size="12.0" />
+            </font>
+        </Text>
+        <!-- Indicateur de confidentialité -->
+        <Text fill="#228B22" layoutX="540.0" layoutY="235.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-background-color: rgba(255,255,255,0.9); -fx-padding: 5; -fx-background-radius: 10;" text="🔒 Données privées">
+            <font>
+                <Font name="System Bold" size="12.0" />
+            </font>
+        </Text>
+        <!-- Effet d'ombre subtile -->
+        <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#E6F3FF" height="500.0" layoutX="55.0" layoutY="55.0" opacity="0.3" stroke="TRANSPARENT" width="650.0" />
+    </children>
+</AnchorPane>

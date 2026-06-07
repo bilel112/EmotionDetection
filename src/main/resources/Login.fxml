@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="500.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.LoginController">
+    <children>
+        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#87CEEB" height="500.0" layoutY="5.0" stroke="TRANSPARENT" width="700.0" />
+        <Rectangle arcHeight="30.0" arcWidth="30.0" fill="WHITE" height="400.0" layoutX="50.0" layoutY="50.0" stroke="#B0E0E6" strokeWidth="2.0" width="600.0" />
+
+        <ImageView fitHeight="80.0" fitWidth="200.0" layoutX="56.0" layoutY="55.0" preserveRatio="true">
+            <image>
+                <Image url="@images/Capgemini.jpg" />
+            </image>
+        </ImageView>
+
+        <Text fill="#4682B4" layoutX="270.0" layoutY="180.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Login">
+            <font>
+                <Font name="System Bold" size="28.0" />
+            </font>
+        </Text>
+
+        <VBox layoutX="150.0" layoutY="220.0" spacing="25.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <children>
+                        <Label minWidth="80.0" text="Âge :" textFill="#4682B4">
+                            <font><Font name="System Bold" size="16.0" /></font>
+                        </Label>
+                        <TextField fx:id="txtAge" prefWidth="200.0" style="-fx-border-color: #87CEEB; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8;" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <children>
+                        <Label minWidth="80.0" text="Nom :" textFill="#4682B4">
+                            <font><Font name="System Bold" size="16.0" /></font>
+                        </Label>
+                        <TextField fx:id="txtNom" prefWidth="200.0" style="-fx-border-color: #87CEEB; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8;" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <children>
+                        <Label minWidth="80.0" text="Prénom :" textFill="#4682B4">
+                            <font><Font name="System Bold" size="16.0" /></font>
+                        </Label>
+                        <TextField fx:id="txtPrenom" prefWidth="200.0" style="-fx-border-color: #87CEEB; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8;" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <HBox layoutX="70.0" layoutY="401.0" prefHeight="44.0" prefWidth="568.0" spacing="30.0">
+            <children>
+            <Button mnemonicParsing="false" onAction="#login" style="-fx-background-color: #4682B4; -fx-text-fill: white; -fx-background-radius: 15; -fx-padding: 10 20 10 20; -fx-font-weight: bold; -fx-font-size: 14;" text="Login avec reconnaissance faciale " />
+                <Button mnemonicParsing="false" onAction="#login" style="-fx-background-color: #4682B4; -fx-text-fill: white; -fx-background-radius: 15; -fx-padding: 10 20 10 20; -fx-font-weight: bold; -fx-font-size: 14;" text="Login" />
+                <Button mnemonicParsing="false" onAction="#goToAddUser" style="-fx-background-color: white; -fx-text-fill: #4682B4; -fx-background-radius: 15; -fx-padding: 10 20 10 20; -fx-font-weight: bold; -fx-font-size: 14; -fx-border-color: #4682B4; -fx-border-width: 2; -fx-border-radius: 15;" text="Créer un compte" />
+            </children>
+        </HBox>
+
+        <Label fx:id="errorLabel" layoutX="200.0" layoutY="460.0" text="" textFill="#ff0000" />
+    </children>
+</AnchorPane>
